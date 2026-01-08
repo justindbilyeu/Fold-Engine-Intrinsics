@@ -1,0 +1,5 @@
+{"id": "t5_001", "items": ["apple", "banana", "cherry"], "question": "List these fruits:"}
+{"id": "t5_002", "items": ["red", "blue", "green"], "question": "Name these colors:"}
+{"id": "t5_003", "items": ["dog", "cat", "bird"], "question": "List these animals:"}
+{"id": "t5_nc_001", "items": ["first", "second", "third"], "operation": "ordered", "question": "Place these in order:"}
+{"id": "t5_nc_002", "items": ["1", "2", "3"], "operation": "arithmetic", "question": "Add these in sequence:"}

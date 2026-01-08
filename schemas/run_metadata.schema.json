@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Run Metadata Schema",
+  "description": "Schema for per-query execution metadata",
+  "type": "object",
+  "required": ["query_id", "test_id", "prompt", "response", "timestamp"],
+  "properties": {
+    "query_id": {
+      "type": "string",
+      "description": "Unique query identifier"
+    },
+    "test_id": {
+      "type": "string",
+      "description": "Parent test identifier"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Input prompt sent to LLM"
+    },
+    "response": {
+      "type": "string",
+      "description": "Raw LLM response"
+    },
+    "extracted_answer": {
+      "type": ["string", "null"],
+      "description": "Extracted answer (null if extraction failed)"
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["json", "regex", "excluded"],
+      "description": "Method used to extract answer"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Query execution timestamp"
+    },
+    "latency_seconds": {
+      "type": "number",
+      "description": "Query latency in seconds"
+    },
+    "model_id": {
+      "type": "string",
+      "description": "Model identifier used for this query"
+    },
+    "temperature": {
+      "type": "number",
+      "description": "Temperature parameter"
+    },
+    "retry_count": {
+      "type": "integer",
+      "description": "Number of retries before success"
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "Error message if query failed"
+    }
+  }
+}

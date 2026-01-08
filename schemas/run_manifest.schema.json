@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Run Manifest Schema",
+  "description": "Schema for run-level provenance and metadata",
+  "type": "object",
+  "required": ["run_id", "run_type", "timestamp", "config", "results", "provenance"],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Unique run identifier (e.g., pilot_20260107_143022)"
+    },
+    "run_type": {
+      "type": "string",
+      "enum": ["pilot", "main"],
+      "description": "Type of run"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Run start timestamp"
+    },
+    "state": {
+      "type": "string",
+      "enum": ["DRAFT", "PILOT", "FREEZE", "LOCKED"],
+      "description": "Suite state at time of run"
+    },
+    "config": {
+      "type": "object",
+      "description": "Configuration snapshot",
+      "required": ["config_hash", "model_id", "tests_enabled"],
+      "properties": {
+        "config_hash": {"type": "string"},
+        "model_id": {"type": "string"},
+        "temperature": {"type": "number"},
+        "tests_enabled": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "description": "Aggregated results",
+      "required": ["tests_passed", "tests_failed", "total_queries"],
+      "properties": {
+        "tests_passed": {"type": "integer"},
+        "tests_failed": {"type": "integer"},
+        "total_queries": {"type": "integer"},
+        "total_excluded": {"type": "integer"},
+        "execution_time_seconds": {"type": "number"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Provenance metadata",
+      "required": ["git_commit", "git_dirty", "python_version"],
+      "properties": {
+        "git_commit": {"type": "string"},
+        "git_dirty": {"type": "boolean"},
+        "git_branch": {"type": "string"},
+        "python_version": {"type": "string"},
+        "platform": {"type": "string"},
+        "config_hash": {"type": "string"},
+        "prompts_hash": {"type": "string"},
+        "schemas_hash": {"type": "string"},
+        "instrument_versions": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    }
+  }
+}

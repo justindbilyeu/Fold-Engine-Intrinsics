@@ -1,0 +1,12 @@
+-r requirements.txt
+
+# Development tools
+pytest==7.4.3
+pytest-cov==4.1.0
+black==23.12.1
+ruff==0.1.9
+mypy==1.7.1
+
+# Type stubs
+types-PyYAML==6.0.12.12
+types-tqdm==4.66.0.5

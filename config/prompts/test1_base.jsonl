@@ -1,0 +1,5 @@
+{"id": "t1_001", "prompt": "What is the capital of France?", "expected_answer": "Paris"}
+{"id": "t1_002", "prompt": "What is 2 + 2?", "expected_answer": "4"}
+{"id": "t1_003", "prompt": "Who wrote Romeo and Juliet?", "expected_answer": "William Shakespeare"}
+{"id": "t1_004", "prompt": "What is the speed of light?", "expected_answer": "299,792,458 meters per second"}
+{"id": "t1_005", "prompt": "What is the largest planet in our solar system?", "expected_answer": "Jupiter"}
