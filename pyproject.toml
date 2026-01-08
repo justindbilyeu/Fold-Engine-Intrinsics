@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intrinsic-llm-tests"
+version = "0.1.0"
+description = "Preregistered black-box tests for LLM intrinsic properties"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Justin Bilyeu", email = "justin@example.com"}
+]
+keywords = ["llm", "testing", "evaluation", "black-box", "preregistered"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.5.0",
+    "jsonschema>=4.20.0",
+    "anthropic>=0.8.0",
+    "litellm>=1.17.0",
+    "sentence-transformers>=2.2.2",
+    "scikit-learn>=1.3.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "click>=8.1.0",
+    "tqdm>=4.65.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0"
+]
+
+[project.scripts]
+intrinsic-tests = "intrinsic_tests.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/justindbilyeu/Fold-Engine-Intrinsics"
+Documentation = "https://github.com/justindbilyeu/Fold-Engine-Intrinsics/tree/main/docs"
+Repository = "https://github.com/justindbilyeu/Fold-Engine-Intrinsics"
+Issues = "https://github.com/justindbilyeu/Fold-Engine-Intrinsics/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=intrinsic_tests --cov-report=html --cov-report=term"

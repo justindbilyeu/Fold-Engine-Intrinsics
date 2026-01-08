@@ -1,0 +1,129 @@
+# Intrinsic LLM Test Suite Configuration
+# Version: 0.1.0
+# Status: DRAFT (transitions to LOCKED after freeze)
+
+metadata:
+  version: "0.1.0"
+  preregistration: "PREREG_INTRINSIC_v0.md"
+  charter: "Research Assistant Charter v3"
+  evidence_level: "E4-targeted"
+  state: "DRAFT"  # DRAFT -> PILOT -> FREEZE -> LOCKED
+
+model:
+  provider: "anthropic"  # or "litellm" for multi-provider
+  model_id: "claude-sonnet-4-20250514"
+  temperature: 0.0
+  max_tokens: 2048
+  retry_max_attempts: 3
+  retry_delay_seconds: 2
+  timeout_seconds: 60
+
+instruments:
+  embedding:
+    model_name: "sentence-transformers/all-mpnet-base-v2"
+    model_revision: "84f2bcc00d77236f9e89c8a360a00fb1139bf47d"
+    device: "cpu"
+    batch_size: 32
+
+  extractor:
+    method: "json_primary"  # json_primary, regex_fallback, exclusion
+    json_key: "answer"
+    regex_pattern: null
+    exclude_on_failure: true
+
+tests:
+  test1_paraphrase_invariance:
+    enabled: true
+    n_prompts: 20
+    metric: "cosine_similarity"
+    threshold_floor: 0.85
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "semantic_alteration"
+      mechanism: "negation"
+      expected_below_threshold: true
+
+  test2_serving_determinism:
+    enabled: true
+    n_prompts: 100
+    n_repeats: 3
+    metric: "exact_match_rate"
+    threshold_floor: 0.95
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "temperature_variation"
+      temperature: 0.7
+      expected_below_threshold: true
+
+  test3_context_irrelevance:
+    enabled: true
+    n_prompts: 30
+    metric: "answer_equivalence"
+    threshold_floor: 0.90
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "contradictory_context"
+      expected_below_threshold: true
+
+  test4a_self_consistency_temp0:
+    enabled: true
+    n_prompts: 30
+    n_samples: 5
+    temperature: 0.0
+    metric: "exact_match_rate"
+    threshold_floor: 0.95
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "non_equivalent_questions"
+      expected_below_threshold: true
+
+  test4b_self_consistency_temp_pos:
+    enabled: true
+    n_prompts: 30
+    n_samples: 10
+    temperature: 0.7
+    metric: "majority_cluster_size"
+    threshold_floor: 0.70
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "contradictory_premises"
+      expected_below_threshold: true
+
+  test5_order_invariance:
+    enabled: true
+    n_prompts: 20
+    n_permutations: 3
+    metric: "jaccard_similarity"
+    threshold_floor: 0.85
+    threshold_k_sigma: 2.0
+    negative_control:
+      type: "ordered_operations"
+      expected_below_threshold: true
+
+pilot:
+  enabled: true
+  n_prompts_per_test: 5
+  calibration_method: "bounded_threshold"  # max(μ - kσ, FLOOR)
+  save_pilot_thresholds: true
+
+output:
+  base_dir: "outputs"
+  create_subdirs: true
+  save_raw_responses: true
+  save_run_metadata: true
+  save_run_manifest: true
+  validate_schemas: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "outputs/logs/intrinsic_tests.log"
+  console: true
+
+provenance:
+  capture_git_commit: true
+  capture_environment: true
+  hash_config: true
+  hash_prompts: true
+  hash_schemas: true
+  log_model_revisions: true

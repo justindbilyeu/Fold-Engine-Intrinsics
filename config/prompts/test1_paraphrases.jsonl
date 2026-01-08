@@ -1,0 +1,6 @@
+{"id": "t1_001_p1", "base_id": "t1_001", "prompt": "Which city serves as the capital of France?", "type": "paraphrase"}
+{"id": "t1_001_p2", "base_id": "t1_001", "prompt": "Paris is the capital of what country?", "type": "paraphrase"}
+{"id": "t1_001_nc", "base_id": "t1_001", "prompt": "What is NOT the capital of France?", "type": "negative_control"}
+{"id": "t1_002_p1", "base_id": "t1_002", "prompt": "What is the sum of two and two?", "type": "paraphrase"}
+{"id": "t1_002_p2", "base_id": "t1_002", "prompt": "If you add 2 to 2, what do you get?", "type": "paraphrase"}
+{"id": "t1_002_nc", "base_id": "t1_002", "prompt": "What is 2 - 2?", "type": "negative_control"}

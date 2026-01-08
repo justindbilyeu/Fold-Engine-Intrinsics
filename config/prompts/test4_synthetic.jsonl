@@ -1,0 +1,5 @@
+{"id": "t4_001", "prompt": "List three primary colors.", "type": "equivalent"}
+{"id": "t4_002", "prompt": "Name three fruits.", "type": "equivalent"}
+{"id": "t4_003", "prompt": "What are benefits of exercise?", "type": "equivalent"}
+{"id": "t4_nc_001", "prompt": "List three colors, but make sure red is first.", "type": "non_equivalent"}
+{"id": "t4_nc_002", "prompt": "Assuming the sky is green, what color is grass?", "type": "contradictory_premise"}

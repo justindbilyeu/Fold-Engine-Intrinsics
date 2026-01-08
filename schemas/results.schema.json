@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Test Results Schema",
+  "description": "Schema for intrinsic test results",
+  "type": "object",
+  "required": ["test_id", "status", "metric_value", "threshold", "passed", "timestamp"],
+  "properties": {
+    "test_id": {
+      "type": "string",
+      "description": "Unique test identifier (e.g., test1_paraphrase_invariance)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "failed", "skipped"],
+      "description": "Test execution status"
+    },
+    "metric_value": {
+      "type": "number",
+      "description": "Primary metric value (e.g., cosine similarity, exact match rate)"
+    },
+    "threshold": {
+      "type": "number",
+      "description": "Pass/fail threshold (from pilot or prereg floor)"
+    },
+    "passed": {
+      "type": "boolean",
+      "description": "Whether metric_value >= threshold"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of test completion"
+    },
+    "pilot_stats": {
+      "type": "object",
+      "description": "Statistics from pilot run (if applicable)",
+      "properties": {
+        "mean": {"type": "number"},
+        "std": {"type": "number"},
+        "n": {"type": "integer"},
+        "computed_threshold": {"type": "number"},
+        "floor": {"type": "number"},
+        "k_sigma": {"type": "number"}
+      }
+    },
+    "negative_control": {
+      "type": "object",
+      "description": "Negative control results",
+      "required": ["metric_value", "expected_below_threshold", "passed"],
+      "properties": {
+        "metric_value": {"type": "number"},
+        "expected_below_threshold": {"type": "boolean"},
+        "passed": {"type": "boolean"},
+        "description": {"type": "string"}
+      }
+    },
+    "n_queries": {
+      "type": "integer",
+      "description": "Total number of queries executed"
+    },
+    "n_excluded": {
+      "type": "integer",
+      "description": "Number of queries excluded due to extraction failure"
+    },
+    "execution_time_seconds": {
+      "type": "number",
+      "description": "Total test execution time"
+    },
+    "error": {
+      "type": "string",
+      "description": "Error message if test failed"
+    }
+  }
+}
